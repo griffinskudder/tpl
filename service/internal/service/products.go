@@ -42,7 +42,7 @@ type UpdateProductVariantParameters struct {
 }
 
 func (s *ProductsService) CreateProduct(ctx context.Context, parameters CreateProductParameters) (*models.Product, models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	if parameters.Name == "" {
 		validation["name"] = "Name is required"
@@ -60,7 +60,7 @@ func (s *ProductsService) CreateProduct(ctx context.Context, parameters CreatePr
 		return nil, validation, nil
 	}
 
-	var model = &models.Product{
+	model := &models.Product{
 		ID:              uuid.New(),
 		Name:            parameters.Name,
 		Price:           parameters.Price,
@@ -76,7 +76,7 @@ func (s *ProductsService) CreateProduct(ctx context.Context, parameters CreatePr
 }
 
 func (s *ProductsService) UpdateProduct(ctx context.Context, model *models.Product, parameters UpdateProductParameters) (models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	if parameters.Name != nil && *parameters.Name == "" {
 		validation["name"] = "Name is required"
@@ -118,7 +118,7 @@ func (s *ProductsService) UpdateProduct(ctx context.Context, model *models.Produ
 }
 
 func (s *ProductsService) CreateProductVariant(ctx context.Context, parameters CreateProductVariantParameters) (*models.ProductVariant, models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	if parameters.Name == "" {
 		validation["name"] = "Name is required"
@@ -142,7 +142,7 @@ func (s *ProductsService) CreateProductVariant(ctx context.Context, parameters C
 		return nil, validation, nil
 	}
 
-	var model = &models.ProductVariant{
+	model := &models.ProductVariant{
 		ID:        uuid.New(),
 		Name:      parameters.Name,
 		ProductID: parameters.ProductID,
@@ -157,7 +157,7 @@ func (s *ProductsService) CreateProductVariant(ctx context.Context, parameters C
 }
 
 func (s *ProductsService) UpdateProductVariant(ctx context.Context, model *models.ProductVariant, parameters UpdateProductVariantParameters) (models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	if parameters.Name != nil && *parameters.Name == "" {
 		validation["name"] = "Name is required"

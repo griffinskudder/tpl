@@ -123,13 +123,14 @@ func (h *Handler) CreateReservation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, reservationToResponse(model))
+	w.Header().Set("Location", r.URL.Path+"/"+model.ID.String())
+	writeJSON(w, http.StatusCreated, reservationToResponse(model))
 }
 
 func (h *Handler) GetReservation(w http.ResponseWriter, r *http.Request) {
 	model, _ := reservationFromContext(r)
 
-	writeJSON(w, reservationToResponse(model))
+	writeJSON(w, http.StatusOK, reservationToResponse(model))
 }
 
 func (h *Handler) UpdateReservation(w http.ResponseWriter, r *http.Request) {
@@ -186,7 +187,7 @@ func (h *Handler) UpdateReservation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, reservationToResponse(model))
+	writeJSON(w, http.StatusOK, reservationToResponse(model))
 }
 
 func (h *Handler) DeleteReservation(w http.ResponseWriter, r *http.Request) {

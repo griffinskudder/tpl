@@ -66,7 +66,7 @@ func (h *Handler) ListProductVariants(w http.ResponseWriter, r *http.Request) {
 		response[i] = productVariantToResponse(model)
 	}
 
-	writeJSON(w, productVariantListResponse{
+	writeJSON(w, http.StatusOK, productVariantListResponse{
 		Variants: response,
 	})
 }
@@ -97,13 +97,14 @@ func (h *Handler) CreateProductVariant(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, productVariantToResponse(model))
+	w.Header().Set("Location", r.URL.Path+"/"+model.ID.String())
+	writeJSON(w, http.StatusCreated, productVariantToResponse(model))
 }
 
 func (h *Handler) GetProductVariant(w http.ResponseWriter, r *http.Request) {
 	model, _ := productvariantFromContext(r)
 
-	writeJSON(w, productVariantToResponse(model))
+	writeJSON(w, http.StatusOK, productVariantToResponse(model))
 }
 
 func (h *Handler) UpdateProductVariant(w http.ResponseWriter, r *http.Request) {
@@ -131,7 +132,7 @@ func (h *Handler) UpdateProductVariant(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, productVariantToResponse(model))
+	writeJSON(w, http.StatusOK, productVariantToResponse(model))
 }
 
 func (h *Handler) DeleteProductVariant(w http.ResponseWriter, r *http.Request) {

@@ -41,7 +41,7 @@ type UpdateCustomerParameters struct {
 }
 
 func (s *CustomersService) CreateCustomer(ctx context.Context, parameters CreateCustomerParameters) (*models.Customer, models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	if parameters.Name == "" {
 		validation["name"] = "Name is required"
@@ -83,7 +83,7 @@ func (s *CustomersService) CreateCustomer(ctx context.Context, parameters Create
 		return nil, validation, nil
 	}
 
-	var model = &models.Customer{
+	model := &models.Customer{
 		ID:              uuid.New(),
 		Name:            parameters.Name,
 		Surname:         parameters.Surname,
@@ -103,7 +103,7 @@ func (s *CustomersService) CreateCustomer(ctx context.Context, parameters Create
 }
 
 func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Customer, parameters UpdateCustomerParameters) (models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	if parameters.Name != nil && *parameters.Name == "" {
 		validation["name"] = "Name is required"
