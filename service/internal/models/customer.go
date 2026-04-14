@@ -9,7 +9,6 @@ import (
 type Customer struct {
 	ID              uuid.UUID
 	Subject         *string
-	Invitation      *string
 	Name            string
 	Surname         string
 	Email           string

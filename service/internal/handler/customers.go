@@ -9,16 +9,7 @@ import (
 	"github.com/bobbysciacchitano/thepartyline/internal/service"
 )
 
-type addressRequest struct {
-	Line1      string  `json:"line1"`
-	Line2      *string `json:"line2"`
-	City       string  `json:"city"`
-	State      string  `json:"state"`
-	PostalCode string  `json:"postalCode"`
-	Country    string  `json:"country"`
-}
-
-type customerRequest struct {
+type createCustomerRequest struct {
 	Name            string          `json:"name"`
 	Surname         string          `json:"surname"`
 	Email           string          `json:"email"`
@@ -28,13 +19,14 @@ type customerRequest struct {
 	ShippingAddress *addressRequest `json:"shippingAddress"`
 }
 
-type addressResponse struct {
-	Line1      string  `json:"line1"`
-	Line2      *string `json:"line2"`
-	City       string  `json:"city"`
-	State      string  `json:"state"`
-	PostalCode string  `json:"postalCode"`
-	Country    string  `json:"country"`
+type updateCustomerRequest struct {
+	Name            *string          `json:"name"`
+	Surname         *string          `json:"surname"`
+	Email           *string          `json:"email"`
+	Phone           *string          `json:"phone"`
+	Subject         *string          `json:"subject"`
+	BillingAddress  **addressRequest `json:"billingAddress"`
+	ShippingAddress **addressRequest `json:"shippingAddress"`
 }
 
 type customerResponse struct {
@@ -44,39 +36,10 @@ type customerResponse struct {
 	Email           string           `json:"email"`
 	Phone           string           `json:"phone"`
 	Subject         *string          `json:"subject"`
-	Invitation      *string          `json:"invitation"`
 	BillingAddress  *addressResponse `json:"billingAddress"`
 	ShippingAddress *addressResponse `json:"shippingAddress"`
 	CreatedAt       string           `json:"createdAt"`
 	UpdatedAt       *string          `json:"updatedAt"`
-}
-
-func addressToResponse(a *models.Address) *addressResponse {
-	if a == nil {
-		return nil
-	}
-	return &addressResponse{
-		Line1:      a.Line1,
-		Line2:      a.Line2,
-		City:       a.City,
-		State:      a.State,
-		PostalCode: a.PostalCode,
-		Country:    a.Country,
-	}
-}
-
-func addressRequestToModel(a *addressRequest) *models.Address {
-	if a == nil {
-		return nil
-	}
-	return &models.Address{
-		Line1:      a.Line1,
-		Line2:      a.Line2,
-		City:       a.City,
-		State:      a.State,
-		PostalCode: a.PostalCode,
-		Country:    a.Country,
-	}
 }
 
 func customerToResponse(model *models.Customer) customerResponse {
@@ -94,7 +57,6 @@ func customerToResponse(model *models.Customer) customerResponse {
 		Email:           model.Email,
 		Phone:           model.Phone,
 		Subject:         model.Subject,
-		Invitation:      model.Invitation,
 		BillingAddress:  addressToResponse(model.BillingAddress),
 		ShippingAddress: addressToResponse(model.ShippingAddress),
 		CreatedAt:       model.CreatedAt.Format(time.RFC3339),
@@ -134,7 +96,7 @@ func (h *Handler) ListCustomers(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) CreateCustomer(w http.ResponseWriter, r *http.Request) {
-	var request customerRequest
+	var request createCustomerRequest
 
 	if ok := decodeJSON(w, r, &request); !ok {
 		return
@@ -172,7 +134,7 @@ func (h *Handler) GetCustomer(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) UpdateCustomer(w http.ResponseWriter, r *http.Request) {
-	var request customerRequest
+	var request updateCustomerRequest
 
 	if ok := decodeJSON(w, r, &request); !ok {
 		return
@@ -188,8 +150,8 @@ func (h *Handler) UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 		Email:           request.Email,
 		Phone:           request.Phone,
 		Subject:         request.Subject,
-		BillingAddress:  addressRequestToModel(request.BillingAddress),
-		ShippingAddress: addressRequestToModel(request.ShippingAddress),
+		BillingAddress:  addressUpdateToModel(request.BillingAddress),
+		ShippingAddress: addressUpdateToModel(request.ShippingAddress),
 	})
 
 	if err != nil {
@@ -219,3 +181,4 @@ func (h *Handler) DeleteCustomer(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(http.StatusNoContent)
 }
+

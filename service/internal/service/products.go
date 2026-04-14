@@ -26,9 +26,9 @@ type CreateProductParameters struct {
 }
 
 type UpdateProductParameters struct {
-	Name            string
-	Price           int64
-	PriceAdditional int64
+	Name            *string
+	Price           *int64
+	PriceAdditional *int64
 }
 
 type CreateProductVariantParameters struct {
@@ -37,7 +37,7 @@ type CreateProductVariantParameters struct {
 }
 
 type UpdateProductVariantParameters struct {
-	Name string
+	Name *string
 }
 
 func (s *ProductsService) CreateProduct(ctx context.Context, parameters CreateProductParameters) (*models.Product, models.Validation, error) {
@@ -77,15 +77,15 @@ func (s *ProductsService) CreateProduct(ctx context.Context, parameters CreatePr
 func (s *ProductsService) UpdateProduct(ctx context.Context, model *models.Product, parameters UpdateProductParameters) (models.Validation, error) {
 	var validation = make(models.Validation)
 
-	if parameters.Name == "" {
+	if parameters.Name != nil && *parameters.Name == "" {
 		validation["name"] = "Name is required"
 	}
 
-	if parameters.Price < 0 {
+	if parameters.Price != nil && *parameters.Price < 0 {
 		validation["price"] = "must be zero or greater"
 	}
 
-	if parameters.PriceAdditional < 0 {
+	if parameters.PriceAdditional != nil && *parameters.PriceAdditional < 0 {
 		validation["priceAdditional"] = "must be zero or greater"
 	}
 
@@ -95,9 +95,18 @@ func (s *ProductsService) UpdateProduct(ctx context.Context, model *models.Produ
 
 	now := time.Now().UTC()
 
-	model.Name = parameters.Name
-	model.Price = parameters.Price
-	model.PriceAdditional = parameters.PriceAdditional
+	if parameters.Name != nil {
+		model.Name = *parameters.Name
+	}
+
+	if parameters.Price != nil {
+		model.Price = *parameters.Price
+	}
+
+	if parameters.PriceAdditional != nil {
+		model.PriceAdditional = *parameters.PriceAdditional
+	}
+
 	model.UpdatedAt = &now
 
 	if err := s.repository.UpdateProduct(ctx, model); err != nil {
@@ -149,7 +158,7 @@ func (s *ProductsService) CreateProductVariant(ctx context.Context, parameters C
 func (s *ProductsService) UpdateProductVariant(ctx context.Context, model *models.ProductVariant, parameters UpdateProductVariantParameters) (models.Validation, error) {
 	var validation = make(models.Validation)
 
-	if parameters.Name == "" {
+	if parameters.Name != nil && *parameters.Name == "" {
 		validation["name"] = "Name is required"
 	}
 
@@ -157,10 +166,12 @@ func (s *ProductsService) UpdateProductVariant(ctx context.Context, model *model
 		return validation, nil
 	}
 
-	now := time.Now().UTC()
+	if parameters.Name != nil {
+		model.Name = *parameters.Name
+	}
 
+	now := time.Now().UTC()
 	model.UpdatedAt = &now
-	model.Name = parameters.Name
 
 	if err := s.repository.UpdateProductVariant(ctx, model); err != nil {
 		return nil, err

@@ -16,10 +16,6 @@ type Config struct {
 	// Set via MIN_DAYS_BEFORE_RESERVATION (default: 1).
 	MinDaysBeforeReservation int
 
-	// MinHireDays is the minimum number of days a hire period must span (inclusive).
-	// Set via MIN_HIRE_DAYS (default: 1).
-	MinHireDays int
-
 	// DraftExpiryHours is the number of hours after which an unsubmitted draft
 	// reservation is automatically deleted. 0 disables expiry.
 	// Set via DRAFT_EXPIRY_HOURS (default: 0).
@@ -30,7 +26,6 @@ func Load() Config {
 	return Config{
 		MaxReservationDays:       envInt("MAX_RESERVATION_DAYS", 10),
 		MinDaysBeforeReservation: envInt("MIN_DAYS_BEFORE_RESERVATION", 30),
-		MinHireDays:              envInt("MIN_HIRE_DAYS", 1),
 		DraftExpiryHours:         envInt("DRAFT_EXPIRY_HOURS", 24),
 	}
 }

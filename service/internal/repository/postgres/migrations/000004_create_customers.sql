@@ -2,7 +2,6 @@
 CREATE TABLE customers (
     id                            UUID        PRIMARY KEY,
     subject                       TEXT        UNIQUE,
-    invitation                    TEXT        UNIQUE,
     name                          TEXT        NOT NULL,
     surname                       TEXT        NOT NULL,
     email                         TEXT        NOT NULL,

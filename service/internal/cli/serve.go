@@ -25,6 +25,7 @@ func NewServeCmd(app *App) *cobra.Command {
 				app.AccessKeys,
 				app.Customers,
 				app.Products,
+				app.Reservations,
 			)
 
 			srv := &http.Server{

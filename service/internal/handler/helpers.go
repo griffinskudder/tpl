@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"time"
 
 	"github.com/bobbysciacchitano/thepartyline/internal/models"
+	"github.com/google/uuid"
 )
 
 func decodeJSON(w http.ResponseWriter, r *http.Request, v any) bool {
@@ -51,4 +53,74 @@ func writeValidationError(w http.ResponseWriter, body models.Validation) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusBadRequest)
 	w.Write(buf.Bytes())
+}
+
+type addressRequest struct {
+	Line1      string  `json:"line1"`
+	Line2      *string `json:"line2"`
+	City       string  `json:"city"`
+	State      string  `json:"state"`
+	PostalCode string  `json:"postalCode"`
+	Country    string  `json:"country"`
+}
+
+type addressResponse struct {
+	Line1      string  `json:"line1"`
+	Line2      *string `json:"line2"`
+	City       string  `json:"city"`
+	State      string  `json:"state"`
+	PostalCode string  `json:"postalCode"`
+	Country    string  `json:"country"`
+}
+
+func uuidPtrToStringPtr(u *uuid.UUID) *string {
+	if u == nil {
+		return nil
+	}
+	s := u.String()
+	return &s
+}
+
+func timePtrToStringPtr(t *time.Time) *string {
+	if t == nil {
+		return nil
+	}
+	s := t.Format(time.RFC3339)
+	return &s
+}
+
+func addressToResponse(a *models.Address) *addressResponse {
+	if a == nil {
+		return nil
+	}
+	return &addressResponse{
+		Line1:      a.Line1,
+		Line2:      a.Line2,
+		City:       a.City,
+		State:      a.State,
+		PostalCode: a.PostalCode,
+		Country:    a.Country,
+	}
+}
+
+func addressRequestToModel(a *addressRequest) *models.Address {
+	if a == nil {
+		return nil
+	}
+	return &models.Address{
+		Line1:      a.Line1,
+		Line2:      a.Line2,
+		City:       a.City,
+		State:      a.State,
+		PostalCode: a.PostalCode,
+		Country:    a.Country,
+	}
+}
+
+func addressUpdateToModel(a **addressRequest) **models.Address {
+	if a == nil {
+		return nil
+	}
+	m := addressRequestToModel(*a)
+	return &m
 }

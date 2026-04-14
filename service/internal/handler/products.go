@@ -8,10 +8,16 @@ import (
 	"github.com/bobbysciacchitano/thepartyline/internal/service"
 )
 
-type productRequest struct {
+type createProductRequest struct {
 	Name            string `json:"name"`
 	Price           int64  `json:"price"`
 	PriceAdditional int64  `json:"priceAdditional"`
+}
+
+type updateProductRequest struct {
+	Name            *string `json:"name"`
+	Price           *int64  `json:"price"`
+	PriceAdditional *int64  `json:"priceAdditional"`
 }
 
 type productResponse struct {
@@ -67,7 +73,7 @@ func (h *Handler) ListProducts(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) CreateProduct(w http.ResponseWriter, r *http.Request) {
-	var request productRequest
+	var request createProductRequest
 
 	if ok := decodeJSON(w, r, &request); !ok {
 		return
@@ -101,7 +107,7 @@ func (h *Handler) GetProduct(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) UpdateProduct(w http.ResponseWriter, r *http.Request) {
-	var request productRequest
+	var request updateProductRequest
 
 	if ok := decodeJSON(w, r, &request); !ok {
 		return

@@ -31,31 +31,13 @@ type CreateCustomerParameters struct {
 }
 
 type UpdateCustomerParameters struct {
-	Name            string
-	Surname         string
-	Email           string
-	Phone           string
+	Name            *string
+	Surname         *string
+	Email           *string
+	Phone           *string
 	Subject         *string
-	BillingAddress  *models.Address
-	ShippingAddress *models.Address
-}
-
-func validateAddress(prefix string, a *models.Address, v models.Validation) {
-	if a.Line1 == "" {
-		v[prefix+".line1"] = "Line 1 is required"
-	}
-	if a.City == "" {
-		v[prefix+".city"] = "City is required"
-	}
-	if a.State == "" {
-		v[prefix+".state"] = "State is required"
-	}
-	if a.PostalCode == "" {
-		v[prefix+".postalCode"] = "Postal code is required"
-	}
-	if a.Country == "" {
-		v[prefix+".country"] = "Country is required"
-	}
+	BillingAddress  **models.Address
+	ShippingAddress **models.Address
 }
 
 func (s *CustomersService) CreateCustomer(ctx context.Context, parameters CreateCustomerParameters) (*models.Customer, models.Validation, error) {
@@ -123,28 +105,28 @@ func (s *CustomersService) CreateCustomer(ctx context.Context, parameters Create
 func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Customer, parameters UpdateCustomerParameters) (models.Validation, error) {
 	var validation = make(models.Validation)
 
-	if parameters.Name == "" {
+	if parameters.Name != nil && *parameters.Name == "" {
 		validation["name"] = "Name is required"
 	}
 
-	if parameters.Surname == "" {
+	if parameters.Surname != nil && *parameters.Surname == "" {
 		validation["surname"] = "Surname is required"
 	}
 
-	if parameters.Phone == "" {
+	if parameters.Phone != nil && *parameters.Phone == "" {
 		validation["phone"] = "Phone number is required"
 	}
 
-	if parameters.Email == "" {
+	if parameters.Email != nil && *parameters.Email == "" {
 		validation["email"] = "Email address is required"
 	}
 
-	if parameters.BillingAddress != nil {
-		validateAddress("billingAddress", parameters.BillingAddress, validation)
+	if parameters.BillingAddress != nil && *parameters.BillingAddress != nil {
+		validateAddress("billingAddress", *parameters.BillingAddress, validation)
 	}
 
-	if parameters.ShippingAddress != nil {
-		validateAddress("shippingAddress", parameters.ShippingAddress, validation)
+	if parameters.ShippingAddress != nil && *parameters.ShippingAddress != nil {
+		validateAddress("shippingAddress", *parameters.ShippingAddress, validation)
 	}
 
 	if parameters.Subject != nil {
@@ -169,13 +151,32 @@ func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Cus
 
 	now := time.Now().UTC()
 
-	model.Name = parameters.Name
-	model.Surname = parameters.Surname
-	model.Email = parameters.Email
-	model.Phone = parameters.Phone
+	if parameters.Name != nil {
+		model.Name = *parameters.Name
+	}
+
+	if parameters.Surname != nil {
+		model.Surname = *parameters.Surname
+	}
+
+	if parameters.Email != nil {
+		model.Email = *parameters.Email
+	}
+
+	if parameters.Phone != nil {
+		model.Phone = *parameters.Phone
+	}
+
 	model.Subject = parameters.Subject
-	model.BillingAddress = parameters.BillingAddress
-	model.ShippingAddress = parameters.ShippingAddress
+
+	if parameters.BillingAddress != nil {
+		model.BillingAddress = *parameters.BillingAddress
+	}
+
+	if parameters.ShippingAddress != nil {
+		model.ShippingAddress = *parameters.ShippingAddress
+	}
+
 	model.UpdatedAt = &now
 
 	if err := s.repository.UpdateCustomer(ctx, model); err != nil {
@@ -184,3 +185,4 @@ func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Cus
 
 	return nil, nil
 }
+

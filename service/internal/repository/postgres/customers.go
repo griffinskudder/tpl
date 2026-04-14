@@ -16,7 +16,6 @@ func scanCustomer(s pgx.Row) (*models.Customer, error) {
 	var (
 		id                 pgtype.UUID
 		subject            *string
-		invitation         *string
 		name               string
 		surname            string
 		email              string
@@ -40,7 +39,6 @@ func scanCustomer(s pgx.Row) (*models.Customer, error) {
 	if err := s.Scan(
 		&id,
 		&subject,
-		&invitation,
 		&name,
 		&surname,
 		&email,
@@ -68,15 +66,14 @@ func scanCustomer(s pgx.Row) (*models.Customer, error) {
 	}
 
 	customer := &models.Customer{
-		ID:         uuid.UUID(id.Bytes),
-		Subject:    subject,
-		Invitation: invitation,
-		Name:       name,
-		Surname:    surname,
-		Email:      email,
-		Phone:      phone,
-		CreatedAt:  createdAt,
-		UpdatedAt:  updatedAt,
+		ID:        uuid.UUID(id.Bytes),
+		Subject:   subject,
+		Name:      name,
+		Surname:   surname,
+		Email:     email,
+		Phone:     phone,
+		CreatedAt: createdAt,
+		UpdatedAt: updatedAt,
 	}
 
 	if billingLine1 != nil {
@@ -110,7 +107,6 @@ func (r *Repository) QueryCustomers(ctx context.Context, filters *repository.Cus
 			SELECT
 				id,
 				subject,
-				invitation,
 				name,
 				surname,
 				email,
@@ -168,7 +164,6 @@ func (r *Repository) CreateCustomer(ctx context.Context, model *models.Customer)
 		INSERT INTO customers (
 			id,
 			subject,
-			invitation,
 			name,
 			surname,
 			email,
@@ -189,8 +184,7 @@ func (r *Repository) CreateCustomer(ctx context.Context, model *models.Customer)
 		) VALUES (
 			$1, $2, $3, $4, $5, $6, $7,
 			$8, $9, $10, $11, $12, $13,
-			$14, $15, $16, $17, $18, $19,
-			$20
+			$14, $15, $16, $17, $18, $19
 		)`
 
 	var (
@@ -219,7 +213,6 @@ func (r *Repository) CreateCustomer(ctx context.Context, model *models.Customer)
 	_, err := r.pool.Exec(ctx, query,
 		model.ID,
 		model.Subject,
-		model.Invitation,
 		model.Name,
 		model.Surname,
 		model.Email,
@@ -237,7 +230,6 @@ func (r *Repository) GetCustomer(ctx context.Context, customerID uuid.UUID) (*mo
 		SELECT
 			id,
 			subject,
-			invitation,
 			name,
 			surname,
 			email,
@@ -267,7 +259,6 @@ func (r *Repository) GetCustomerBySubject(ctx context.Context, subject string) (
 		SELECT
 			id,
 			subject,
-			invitation,
 			name,
 			surname,
 			email,
@@ -296,24 +287,23 @@ func (r *Repository) UpdateCustomer(ctx context.Context, model *models.Customer)
 	var query = `
 		UPDATE customers SET
 			subject                     = $2,
-			invitation                  = $3,
-			name                        = $4,
-			surname                     = $5,
-			email                       = $6,
-			phone                       = $7,
-			billing_address_line1       = $8,
-			billing_address_line2       = $9,
-			billing_address_city        = $10,
-			billing_address_state       = $11,
-			billing_address_postal_code = $12,
-			billing_address_country     = $13,
-			shipping_address_line1      = $14,
-			shipping_address_line2      = $15,
-			shipping_address_city       = $16,
-			shipping_address_state      = $17,
-			shipping_address_postal_code = $18,
-			shipping_address_country    = $19,
-			updated_at                  = $20
+			name                        = $3,
+			surname                     = $4,
+			email                       = $5,
+			phone                       = $6,
+			billing_address_line1       = $7,
+			billing_address_line2       = $8,
+			billing_address_city        = $9,
+			billing_address_state       = $10,
+			billing_address_postal_code = $11,
+			billing_address_country     = $12,
+			shipping_address_line1      = $13,
+			shipping_address_line2      = $14,
+			shipping_address_city       = $15,
+			shipping_address_state      = $16,
+			shipping_address_postal_code = $17,
+			shipping_address_country    = $18,
+			updated_at                  = $19
 		WHERE id = $1`
 
 	var (
@@ -342,7 +332,6 @@ func (r *Repository) UpdateCustomer(ctx context.Context, model *models.Customer)
 	_, err := r.pool.Exec(ctx, query,
 		model.ID,
 		model.Subject,
-		model.Invitation,
 		model.Name,
 		model.Surname,
 		model.Email,

@@ -13,7 +13,6 @@ CREATE TABLE reservations (
     delivery_address_state          TEXT,
     delivery_address_postal_code    TEXT,
     delivery_address_country        TEXT,
-    cancellation_reason             TEXT,
     -- product (one per reservation)
     product_variant_id              UUID        REFERENCES product_variants(id),
     allocation_status               TEXT        NOT NULL,

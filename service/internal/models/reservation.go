@@ -6,21 +6,6 @@ import (
 	"github.com/google/uuid"
 )
 
-type Channel string
-
-const (
-	// Website channel rules apply
-	ChannelWebsite Channel = "website"
-)
-
-func (s Channel) IsValid() bool {
-	switch s {
-	case ChannelWebsite:
-		return true
-	}
-	return false
-}
-
 type ReservationStatus string
 
 const (
@@ -45,6 +30,17 @@ const (
 	// ReservationStatusCancelled means the reservation was cancelled.
 	ReservationStatusCancelled ReservationStatus = "cancelled"
 )
+
+// CanChangeProductVariant reports whether a reservation at this status allows
+// the product variant to be changed.
+func (s ReservationStatus) CanChangeProductVariant() bool {
+	switch s {
+	case ReservationStatusDraft, ReservationStatusPending,
+		ReservationStatusConfirmed, ReservationStatusActive:
+		return true
+	}
+	return false
+}
 
 func (s ReservationStatus) IsValid() bool {
 	switch s {
@@ -84,9 +80,7 @@ type Reservation struct {
 	Status                     ReservationStatus
 	HireStartDate              time.Time
 	HireEndDate                time.Time
-	Notes                      *string
 	DeliveryAddress            *Address
-	CancellationReason         *string
 	ProductVariantID           *uuid.UUID
 	AllocationStatus           AllocationStatus
 	ProductNameSnapshot        *string
@@ -100,6 +94,7 @@ type Reservation struct {
 	DeliveredAt                *time.Time
 	ReturnDispatchedAt         *time.Time
 	ReturnedAt                 *time.Time
+	Notes                      *string
 	CreatedAt                  time.Time
 	UpdatedAt                  *time.Time
 }

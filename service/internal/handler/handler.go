@@ -13,11 +13,12 @@ import (
 type contextkey string
 
 type Handler struct {
-	config     config.Config
-	repository repository.Repository
-	accesskeys *service.AccessKeyService
-	customers  *service.CustomersService
-	products   *service.ProductsService
+	config       config.Config
+	repository   repository.Repository
+	accesskeys   *service.AccessKeyService
+	customers    *service.CustomersService
+	products     *service.ProductsService
+	reservations *service.ReservationsService
 }
 
 const maxRequestBodyBytes = 1 << 20 // 1 MB
@@ -28,6 +29,7 @@ func NewRouter(
 	accesskeys *service.AccessKeyService,
 	customers *service.CustomersService,
 	products *service.ProductsService,
+	reservations *service.ReservationsService,
 ) http.Handler {
 	r := chi.NewRouter()
 
@@ -44,11 +46,12 @@ func NewRouter(
 	})
 
 	handler := &Handler{
-		config:     cfg,
-		repository: repository,
-		accesskeys: accesskeys,
-		customers:  customers,
-		products:   products,
+		config:       cfg,
+		repository:   repository,
+		accesskeys:   accesskeys,
+		customers:    customers,
+		products:     products,
+		reservations: reservations,
 	}
 
 	r.Group(func(r chi.Router) {
@@ -61,7 +64,7 @@ func NewRouter(
 			r.Use(handler.CustomerMiddleware)
 
 			r.Get("/", handler.GetCustomer)
-			r.Put("/", handler.UpdateCustomer)
+			r.Patch("/", handler.UpdateCustomer)
 			r.Delete("/", handler.DeleteCustomer)
 		})
 
@@ -72,7 +75,7 @@ func NewRouter(
 			r.Use(handler.ProductMiddleware)
 
 			r.Get("/", handler.GetProduct)
-			r.Put("/", handler.UpdateProduct)
+			r.Patch("/", handler.UpdateProduct)
 			r.Delete("/", handler.DeleteProduct)
 
 			r.Get("/variants", handler.ListProductVariants)
@@ -82,9 +85,19 @@ func NewRouter(
 				r.Use(handler.ProductVariantMiddleware)
 
 				r.Get("/", handler.GetProductVariant)
-				r.Put("/", handler.UpdateProductVariant)
+				r.Patch("/", handler.UpdateProductVariant)
 				r.Delete("/", handler.DeleteProductVariant)
 			})
+		})
+
+		r.Post("/reservations", handler.CreateReservation)
+
+		r.Route("/reservations/{reservationID}", func(r chi.Router) {
+			r.Use(handler.ReservationMiddleware)
+
+			r.Get("/", handler.GetReservation)
+			r.Patch("/", handler.UpdateReservation)
+			r.Delete("/", handler.DeleteReservation)
 		})
 	})
 

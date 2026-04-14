@@ -43,6 +43,7 @@ func run() error {
 			app.AccessKeys = service.NewAccessKeyService(app.Repository)
 			app.Customers = service.NewCustomersService(app.Repository)
 			app.Products = service.NewProductsService(app.Repository)
+			app.Reservations = service.NewReservationsService(app.Config, app.Repository)
 
 			return nil
 		},

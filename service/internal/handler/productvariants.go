@@ -9,8 +9,12 @@ import (
 	"github.com/bobbysciacchitano/thepartyline/internal/service"
 )
 
-type productVariantRequest struct {
+type createVariantRequest struct {
 	Name string `json:"name"`
+}
+
+type updateVariantRequest struct {
+	Name *string `json:"name"`
 }
 
 type productVariantResponse struct {
@@ -68,7 +72,7 @@ func (h *Handler) ListProductVariants(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) CreateProductVariant(w http.ResponseWriter, r *http.Request) {
-	var request productVariantRequest
+	var request createVariantRequest
 
 	if ok := decodeJSON(w, r, &request); !ok {
 		return
@@ -103,7 +107,7 @@ func (h *Handler) GetProductVariant(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) UpdateProductVariant(w http.ResponseWriter, r *http.Request) {
-	var request productVariantRequest
+	var request updateVariantRequest
 
 	if ok := decodeJSON(w, r, &request); !ok {
 		return
