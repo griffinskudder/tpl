@@ -21,12 +21,10 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, v any) bool {
 }
 
 func writeError(w http.ResponseWriter, status int, message string) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(map[string]string{"error": message})
+	writeJSON(w, status, map[string]string{"error": message})
 }
 
-func writeJSON(w http.ResponseWriter, body any) {
+func writeJSON(w http.ResponseWriter, status int, body any) {
 	var buf bytes.Buffer
 
 	if err := json.NewEncoder(&buf).Encode(body); err != nil {
@@ -37,28 +35,18 @@ func writeJSON(w http.ResponseWriter, body any) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(buf.Bytes())
+	w.WriteHeader(status)
+	_, _ = w.Write(buf.Bytes())
 }
 
 func writeServerError(w http.ResponseWriter, err error) {
 	log.Print(err)
 
-	w.WriteHeader(http.StatusInternalServerError)
+	writeError(w, http.StatusInternalServerError, "internal server error")
 }
 
 func writeValidationError(w http.ResponseWriter, body models.Validation) {
-	var buf bytes.Buffer
-
-	if err := json.NewEncoder(&buf).Encode(body); err != nil {
-		log.Printf("could not encode validation response %v", err)
-
-		w.WriteHeader(http.StatusInternalServerError)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusBadRequest)
-	w.Write(buf.Bytes())
+	writeJSON(w, http.StatusBadRequest, body)
 }
 
 type addressRequest struct {

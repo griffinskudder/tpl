@@ -72,7 +72,7 @@ func (s *ReservationsService) resolveProductVariant(ctx context.Context, variant
 }
 
 func (s *ReservationsService) CreateReservation(ctx context.Context, parameters CreateReservationParameters) (*models.Reservation, models.Validation, error) {
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	hireStartDate, hireEndDate := validateHireDates(&parameters.HireStartDate, &parameters.HireEndDate, s.config.MinDaysBeforeReservation, s.config.MaxReservationDays, validation)
 
@@ -111,7 +111,7 @@ func (s *ReservationsService) CreateReservation(ctx context.Context, parameters 
 		return nil, validation, nil
 	}
 
-	var model = &models.Reservation{
+	model := &models.Reservation{
 		ID:               uuid.New(),
 		HireStartDate:    hireStartDate,
 		HireEndDate:      hireEndDate,
@@ -140,7 +140,7 @@ func (s *ReservationsService) UpdateReservation(ctx context.Context, model *mode
 		return nil, ErrReservationCancelled
 	}
 
-	var validation = make(models.Validation)
+	validation := make(models.Validation)
 
 	hireStartDate, hireEndDate := validateHireDates(parameters.HireStartDate, parameters.HireEndDate, s.config.MinDaysBeforeReservation, s.config.MaxReservationDays, validation)
 

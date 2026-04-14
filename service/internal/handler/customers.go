@@ -69,7 +69,7 @@ type customerListResponse struct {
 }
 
 func (h *Handler) ListCustomers(w http.ResponseWriter, r *http.Request) {
-	var filters = &repository.CustomerFilters{}
+	filters := &repository.CustomerFilters{}
 
 	if subject := r.URL.Query().Get("subject"); subject != "" {
 		filters.Subject = &subject
@@ -90,7 +90,7 @@ func (h *Handler) ListCustomers(w http.ResponseWriter, r *http.Request) {
 		response[i] = customerToResponse(model)
 	}
 
-	writeJSON(w, customerListResponse{
+	writeJSON(w, http.StatusOK, customerListResponse{
 		Customers: response,
 	})
 }
@@ -124,13 +124,14 @@ func (h *Handler) CreateCustomer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, customerToResponse(model))
+	w.Header().Set("Location", r.URL.Path+"/"+model.ID.String())
+	writeJSON(w, http.StatusCreated, customerToResponse(model))
 }
 
 func (h *Handler) GetCustomer(w http.ResponseWriter, r *http.Request) {
 	model, _ := customerFromContext(r)
 
-	writeJSON(w, customerToResponse(model))
+	writeJSON(w, http.StatusOK, customerToResponse(model))
 }
 
 func (h *Handler) UpdateCustomer(w http.ResponseWriter, r *http.Request) {
@@ -164,7 +165,7 @@ func (h *Handler) UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, customerToResponse(model))
+	writeJSON(w, http.StatusOK, customerToResponse(model))
 }
 
 func (h *Handler) DeleteCustomer(w http.ResponseWriter, r *http.Request) {

@@ -67,7 +67,7 @@ func (h *Handler) ListProducts(w http.ResponseWriter, r *http.Request) {
 		response[i] = productToResponse(model)
 	}
 
-	writeJSON(w, productListResponse{
+	writeJSON(w, http.StatusOK, productListResponse{
 		Products: response,
 	})
 }
@@ -97,13 +97,14 @@ func (h *Handler) CreateProduct(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, productToResponse(model))
+	w.Header().Set("Location", r.URL.Path+"/"+model.ID.String())
+	writeJSON(w, http.StatusCreated, productToResponse(model))
 }
 
 func (h *Handler) GetProduct(w http.ResponseWriter, r *http.Request) {
 	model, _ := productFromContext(r)
 
-	writeJSON(w, productToResponse(model))
+	writeJSON(w, http.StatusOK, productToResponse(model))
 }
 
 func (h *Handler) UpdateProduct(w http.ResponseWriter, r *http.Request) {
@@ -133,7 +134,7 @@ func (h *Handler) UpdateProduct(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	writeJSON(w, productToResponse(model))
+	writeJSON(w, http.StatusOK, productToResponse(model))
 }
 
 func (h *Handler) DeleteProduct(w http.ResponseWriter, r *http.Request) {
