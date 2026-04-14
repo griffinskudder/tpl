@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"errors"
 	"net/http"
 	"time"
 
@@ -97,7 +98,7 @@ func reservationToResponse(model *models.Reservation) reservationResponse {
 func (h *Handler) CreateReservation(w http.ResponseWriter, r *http.Request) {
 	var request createReservationRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 
@@ -134,7 +135,7 @@ func (h *Handler) GetReservation(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) UpdateReservation(w http.ResponseWriter, r *http.Request) {
 	var request updateReservationRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 
@@ -169,6 +170,11 @@ func (h *Handler) UpdateReservation(w http.ResponseWriter, r *http.Request) {
 		ReturnedAt:                request.ReturnedAt,
 		Notes:                     request.Notes,
 	})
+
+	if errors.Is(err, service.ErrReservationCancelled) {
+		writeError(w, http.StatusConflict, err.Error())
+		return
+	}
 
 	if err != nil {
 		writeServerError(w, err)

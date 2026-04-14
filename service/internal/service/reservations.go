@@ -54,7 +54,7 @@ func (s *ReservationsService) resolveProductVariant(ctx context.Context, variant
 	variant, err := s.repository.GetProductVariant(ctx, variantID)
 
 	if err != nil {
-		if err == repository.ErrNoRows {
+		if errors.Is(err, repository.ErrNoRows) {
 			v["productVariantId"] = "Product variant does not exist"
 			return nil, nil, nil
 		}
@@ -82,7 +82,7 @@ func (s *ReservationsService) CreateReservation(ctx context.Context, parameters 
 		_, err := s.repository.GetCustomer(ctx, parameters.CustomerID)
 
 		if err != nil {
-			if err == repository.ErrNoRows {
+			if errors.Is(err, repository.ErrNoRows) {
 				validation["customerId"] = "Customer does not exist"
 			} else {
 				return nil, nil, err

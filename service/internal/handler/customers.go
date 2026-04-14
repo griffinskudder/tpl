@@ -98,7 +98,7 @@ func (h *Handler) ListCustomers(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) CreateCustomer(w http.ResponseWriter, r *http.Request) {
 	var request createCustomerRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 
@@ -136,7 +136,7 @@ func (h *Handler) GetCustomer(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 	var request updateCustomerRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 

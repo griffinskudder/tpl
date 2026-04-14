@@ -2,12 +2,12 @@ package service
 
 import (
 	"context"
+	"errors"
 	"time"
 
 	"github.com/bobbysciacchitano/thepartyline/internal/models"
 	"github.com/bobbysciacchitano/thepartyline/internal/repository"
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5"
 )
 
 type CustomersService struct {
@@ -70,7 +70,7 @@ func (s *CustomersService) CreateCustomer(ctx context.Context, parameters Create
 	if parameters.Subject != nil {
 		customer, err := s.repository.GetCustomerBySubject(ctx, *parameters.Subject)
 
-		if err != nil && err != pgx.ErrNoRows {
+		if err != nil && !errors.Is(err, repository.ErrNoRows) {
 			return nil, nil, err
 		}
 
@@ -135,7 +135,7 @@ func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Cus
 		} else {
 			customer, err := s.repository.GetCustomerBySubject(ctx, *parameters.Subject)
 
-			if err != nil && err != pgx.ErrNoRows {
+			if err != nil && !errors.Is(err, repository.ErrNoRows) {
 				return nil, err
 			}
 

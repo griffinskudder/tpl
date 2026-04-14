@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"errors"
 	"net/http"
 
 	"github.com/bobbysciacchitano/thepartyline/internal/models"
@@ -29,7 +30,7 @@ func (h *Handler) CustomerMiddleware(next http.Handler) http.Handler {
 
 		model, err := h.repository.GetCustomer(r.Context(), customerID)
 
-		if err == repository.ErrNoRows {
+		if errors.Is(err, repository.ErrNoRows) {
 			w.WriteHeader(http.StatusNotFound)
 			return
 		}
