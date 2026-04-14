@@ -1,0 +1,11 @@
+name: thepartyline-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: thepartyline
+      POSTGRES_USER: thepartyline
+      POSTGRES_PASSWORD: thepartyline
+    ports:
+      - "5432:5432"
