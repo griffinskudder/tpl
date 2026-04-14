@@ -141,7 +141,7 @@ func (h *Handler) DeleteProduct(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
-	err := h.repository.DeleteProduct(ctx, model.ID)
+	err := h.products.DeleteProduct(ctx, model.ID)
 
 	if err != nil {
 		writeServerError(w, err)

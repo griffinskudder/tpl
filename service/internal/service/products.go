@@ -180,3 +180,11 @@ func (s *ProductsService) UpdateProductVariant(ctx context.Context, model *model
 
 	return nil, nil
 }
+
+func (s *ProductsService) DeleteProduct(ctx context.Context, id uuid.UUID) error {
+	return s.repository.DeleteProduct(ctx, id)
+}
+
+func (s *ProductsService) DeleteProductVariant(ctx context.Context, id uuid.UUID) error {
+	return s.repository.DeleteProductVariant(ctx, id)
+}

@@ -51,9 +51,9 @@ func (s *AccessKeyService) Create(ctx context.Context, name string) (*models.Acc
 	return key, plaintext, nil
 }
 
-// VerifyAccessKey checks a plaintext key against stored hashes and returns the
-// matching key record. Returns an error if the key is not found.
-func (s *AccessKeyService) VerifyAccessKey(ctx context.Context, plaintext string) (*models.AccessKey, error) {
+// Verify checks a plaintext key against stored hashes and returns the matching
+// key record. Returns an error if the key is not found.
+func (s *AccessKeyService) Verify(ctx context.Context, plaintext string) (*models.AccessKey, error) {
 	sum := sha256.Sum256([]byte(plaintext))
 	hash := hex.EncodeToString(sum[:])
 

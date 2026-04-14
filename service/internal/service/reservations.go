@@ -71,7 +71,7 @@ func (s *ReservationsService) resolveProductVariant(ctx context.Context, variant
 	return variant, product, nil
 }
 
-func (s *ReservationsService) CreateReservation(ctx context.Context, parameters CreateReservationParameters) (*models.Reservation, models.Validation, error) {
+func (s *ReservationsService) Create(ctx context.Context, parameters CreateReservationParameters) (*models.Reservation, models.Validation, error) {
 	var validation = make(models.Validation)
 
 	hireStartDate, hireEndDate := validateHireDates(&parameters.HireStartDate, &parameters.HireEndDate, s.config.MinDaysBeforeReservation, s.config.MaxReservationDays, validation)
@@ -134,7 +134,7 @@ func (s *ReservationsService) CreateReservation(ctx context.Context, parameters 
 	return model, nil, nil
 }
 
-func (s *ReservationsService) UpdateReservation(ctx context.Context, model *models.Reservation, parameters UpdateReservationParameters) (models.Validation, error) {
+func (s *ReservationsService) Update(ctx context.Context, model *models.Reservation, parameters UpdateReservationParameters) (models.Validation, error) {
 
 	if model.Status == models.ReservationStatusCancelled {
 		return nil, ErrReservationCancelled
@@ -259,5 +259,9 @@ func (s *ReservationsService) UpdateReservation(ctx context.Context, model *mode
 	}
 
 	return nil, nil
+}
+
+func (s *ReservationsService) Delete(ctx context.Context, id uuid.UUID) error {
+	return s.repository.DeleteReservation(ctx, id)
 }
 

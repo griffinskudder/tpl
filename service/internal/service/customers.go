@@ -40,7 +40,7 @@ type UpdateCustomerParameters struct {
 	ShippingAddress **models.Address
 }
 
-func (s *CustomersService) CreateCustomer(ctx context.Context, parameters CreateCustomerParameters) (*models.Customer, models.Validation, error) {
+func (s *CustomersService) Create(ctx context.Context, parameters CreateCustomerParameters) (*models.Customer, models.Validation, error) {
 	var validation = make(models.Validation)
 
 	if parameters.Name == "" {
@@ -102,7 +102,7 @@ func (s *CustomersService) CreateCustomer(ctx context.Context, parameters Create
 	return model, nil, nil
 }
 
-func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Customer, parameters UpdateCustomerParameters) (models.Validation, error) {
+func (s *CustomersService) Update(ctx context.Context, model *models.Customer, parameters UpdateCustomerParameters) (models.Validation, error) {
 	var validation = make(models.Validation)
 
 	if parameters.Name != nil && *parameters.Name == "" {
@@ -184,5 +184,9 @@ func (s *CustomersService) UpdateCustomer(ctx context.Context, model *models.Cus
 	}
 
 	return nil, nil
+}
+
+func (s *CustomersService) Delete(ctx context.Context, id uuid.UUID) error {
+	return s.repository.DeleteCustomer(ctx, id)
 }
 

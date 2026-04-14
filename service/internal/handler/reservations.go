@@ -104,7 +104,7 @@ func (h *Handler) CreateReservation(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
-	model, validation, err := h.reservations.CreateReservation(ctx, service.CreateReservationParameters{
+	model, validation, err := h.reservations.Create(ctx, service.CreateReservationParameters{
 		HireStartDate:    request.HireStartDate,
 		HireEndDate:      request.HireEndDate,
 		CustomerID:       request.CustomerID,
@@ -155,7 +155,7 @@ func (h *Handler) UpdateReservation(w http.ResponseWriter, r *http.Request) {
 		allocationStatus = &a
 	}
 
-	validation, err := h.reservations.UpdateReservation(ctx, model, service.UpdateReservationParameters{
+	validation, err := h.reservations.Update(ctx, model, service.UpdateReservationParameters{
 		HireStartDate:             request.HireStartDate,
 		HireEndDate:               request.HireEndDate,
 		Status:                    status,
@@ -194,7 +194,7 @@ func (h *Handler) DeleteReservation(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
-	err := h.repository.DeleteReservation(ctx, model.ID)
+	err := h.reservations.Delete(ctx, model.ID)
 
 	if err != nil {
 		writeServerError(w, err)

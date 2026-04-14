@@ -104,7 +104,7 @@ func (h *Handler) CreateCustomer(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
-	model, validation, err := h.customers.CreateCustomer(ctx, service.CreateCustomerParameters{
+	model, validation, err := h.customers.Create(ctx, service.CreateCustomerParameters{
 		Name:            request.Name,
 		Surname:         request.Surname,
 		Email:           request.Email,
@@ -144,7 +144,7 @@ func (h *Handler) UpdateCustomer(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
-	validation, err := h.customers.UpdateCustomer(ctx, model, service.UpdateCustomerParameters{
+	validation, err := h.customers.Update(ctx, model, service.UpdateCustomerParameters{
 		Name:            request.Name,
 		Surname:         request.Surname,
 		Email:           request.Email,
@@ -172,7 +172,7 @@ func (h *Handler) DeleteCustomer(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
-	err := h.repository.DeleteCustomer(ctx, model.ID)
+	err := h.customers.Delete(ctx, model.ID)
 
 	if err != nil {
 		writeServerError(w, err)

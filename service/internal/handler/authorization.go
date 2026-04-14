@@ -21,7 +21,7 @@ func (h *Handler) AuthorizationMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		if _, err := h.accesskeys.VerifyAccessKey(r.Context(), rawKey); err != nil {
+		if _, err := h.accesskeys.Verify(r.Context(), rawKey); err != nil {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
 		}
