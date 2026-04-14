@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"errors"
 	"net/http"
 
 	"github.com/bobbysciacchitano/thepartyline/internal/models"
@@ -29,7 +30,7 @@ func (h *Handler) ProductVariantMiddleware(next http.Handler) http.Handler {
 
 		model, err := h.repository.GetProductVariant(r.Context(), variantID)
 
-		if err == repository.ErrNoRows {
+		if errors.Is(err, repository.ErrNoRows) {
 			w.WriteHeader(http.StatusNotFound)
 			return
 		}

@@ -74,7 +74,7 @@ func (h *Handler) ListProductVariants(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) CreateProductVariant(w http.ResponseWriter, r *http.Request) {
 	var request createVariantRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 
@@ -109,7 +109,7 @@ func (h *Handler) GetProductVariant(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) UpdateProductVariant(w http.ResponseWriter, r *http.Request) {
 	var request updateVariantRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 

@@ -75,7 +75,7 @@ func (h *Handler) ListProducts(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) CreateProduct(w http.ResponseWriter, r *http.Request) {
 	var request createProductRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 
@@ -109,7 +109,7 @@ func (h *Handler) GetProduct(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) UpdateProduct(w http.ResponseWriter, r *http.Request) {
 	var request updateProductRequest
 
-	if ok := decodeJSON(w, r, &request); !ok {
+	if !decodeJSON(w, r, &request) {
 		return
 	}
 

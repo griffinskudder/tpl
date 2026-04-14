@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"errors"
 	"time"
 
 	"github.com/bobbysciacchitano/thepartyline/internal/models"
@@ -129,7 +130,7 @@ func (s *ProductsService) CreateProductVariant(ctx context.Context, parameters C
 		_, err := s.repository.GetProduct(ctx, parameters.ProductID)
 
 		if err != nil {
-			if err == repository.ErrNoRows {
+			if errors.Is(err, repository.ErrNoRows) {
 				validation["productId"] = "Product does not exist"
 			} else {
 				return nil, nil, err

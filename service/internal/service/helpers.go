@@ -42,7 +42,7 @@ func validateHireDates(rawStart, rawEnd *string, minDays, maxDays int, v models.
 		if _, ok := v["hireEndDate"]; !ok {
 			if hireEndDate.Before(hireStartDate) {
 				v["hireEndDate"] = "Hire end date cannot be before start date"
-			} else if int(hireEndDate.Sub(hireStartDate).Hours()/24) >= maxDays {
+			} else if int(hireEndDate.Sub(hireStartDate)/(24*time.Hour)) >= maxDays {
 				v["hireEndDate"] = fmt.Sprintf("Hire duration cannot exceed %d days", maxDays)
 			}
 		}
